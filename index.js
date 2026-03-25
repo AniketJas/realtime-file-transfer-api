@@ -16,6 +16,11 @@ app.use(morgan('dev'));
 
 app.use("/api/files", fileRoutes);
 
+//Health checker API
+app.get("/", (req, res) => {
+  return res.status(200).send("Welcome to QuickDrop server. Server is up and functioning correctly.")
+})
+
 app.listen(PORT, () => {
   console.log(`Server is running at: http://localhost:${PORT}`)
 })
