@@ -1,21 +1,18 @@
 import express from "express";
 import multer from "multer";
-import { uploadFile, downloadFile } from "../controllers/fileController.js";
+import {
+  uploadChunk,
+  mergeChunks,
+  downloadFile
+} from "../controllers/fileController.js";
 
 const router = express.Router();
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + "-" + file.originalname);
-  }
-});
+// store temp chunks before moving
+const upload = multer({ dest: "uploads/temp" });
 
-const upload = multer({ storage });
-
-router.post("/upload", upload.single("file"), uploadFile);
+router.post("/upload-chunk", upload.single("chunk"), uploadChunk);
+router.post("/merge", mergeChunks);
 router.get("/download/:filename", downloadFile);
 
 export default router;
